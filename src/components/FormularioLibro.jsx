@@ -143,8 +143,8 @@ function validar(form) {
 
   if (!form.autor || form.autor.trim() === '') {
     errores.autor = 'El nombre del autor es obligatorio.';
-  } else if (form.autor.trim().length < 2) {
-    errores.autor = 'El autor debe tener al menos 2 caracteres.';
+  } else if (form.autor.trim().length < 3) {
+    errores.autor = 'El autor debe tener al menos 3 caracteres.';
   }
 
   const anio = Number(form.anio);

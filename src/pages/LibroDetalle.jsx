@@ -104,13 +104,13 @@ const DatoItem = styled.div`
     color: ${({ theme }) => theme.textoSuave};
     margin-bottom: 0.4rem;
   }
+`;
 
-  span.valor {
-    font-size: 1.1rem;
-    font-weight: 700;
-    color: ${({ theme }) => theme.texto};
-    font-family: ${({ $mono }) => ($mono ? "'JetBrains Mono', monospace" : 'inherit')};
-  }
+const ValorDato = styled.span`
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: ${({ theme }) => theme.texto};
+  font-family: ${({ $mono }) => ($mono ? "'JetBrains Mono', monospace" : 'inherit')};
 `;
 
 const BarraAcciones = styled.div`
@@ -238,19 +238,19 @@ function LibroDetalle() {
         <GrillaDatos>
           <DatoItem>
             <span className="etiqueta">Identificador Interno</span>
-            <span className="valor" $mono>#{libro.id}</span>
+            <ValorDato $mono>#{libro.id}</ValorDato>
           </DatoItem>
           <DatoItem>
             <span className="etiqueta">Año de Publicación</span>
-            <span className="valor" $mono>{libro.anio}</span>
+            <ValorDato $mono>{libro.anio}</ValorDato>
           </DatoItem>
           <DatoItem>
             <span className="etiqueta">Disponibilidad de Préstamo</span>
-            <span className="valor">
+            <ValorDato>
               <Badge $disponible={libro.disponible}>
                 {libro.disponible ? 'Disponible para retiro' : 'Actualmente prestado'}
               </Badge>
-            </span>
+            </ValorDato>
           </DatoItem>
         </GrillaDatos>
 
